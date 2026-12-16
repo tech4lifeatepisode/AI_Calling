@@ -103,6 +103,19 @@ describe("isRoomEnabledForSelectedStay", () => {
     const result = isRoomEnabledForSelectedStay("the-rooftop", 60, checkIn, checkOut);
     assert.equal(result.selectable, false);
   });
+
+  it("never selects the-standard-with-terrace", () => {
+    const checkIn = futureCheckIn(10);
+    const checkOut = addDays(checkIn, 180);
+    const result = isRoomEnabledForSelectedStay(
+      "the-standard-with-terrace",
+      180,
+      checkIn,
+      checkOut
+    );
+    assert.equal(result.selectable, false);
+    assert.match(result.reason ?? "", /not available for online booking/);
+  });
 });
 
 describe("isTwoPeopleAllowedForRoom", () => {
@@ -130,6 +143,20 @@ describe("listSelectableRoomTypes", () => {
     const comfort = rooms.find((r) => r.slug === "the-comfort");
     assert.ok(comfort);
     assert.equal(comfort.selectable, true);
+  });
+
+  it("does not offer the-standard-with-terrace", () => {
+    const checkIn = futureCheckIn(10);
+    const checkOut = addDays(checkIn, 180);
+    const rooms = listSelectableRoomTypes(checkIn, checkOut);
+    assert.equal(
+      rooms.some((r) => r.slug === "the-standard-with-terrace"),
+      false
+    );
+    assert.deepEqual(
+      rooms.map((r) => r.slug),
+      ["the-comfort", "the-standard", "the-two-bedroom-2-1"]
+    );
   });
 });
 

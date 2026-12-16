@@ -57,14 +57,14 @@ describe("notionSyncLagMinutes", () => {
     assert.ok(lag > NOTION_SYNC_LAG_LIMIT_MINUTES);
   });
 
-  it("treats a missing cursor as the age of the oldest row", () => {
+  it("uses the initial sync baseline when the cursor was never set", () => {
     const lag = notionSyncLagMinutes({
       latestUpdatedAt: "2026-10-23T12:00:00.000Z",
-      oldestUpdatedAt: "2026-10-23T10:00:00.000Z",
+      oldestUpdatedAt: "2025-01-01T00:00:00.000Z",
       cursor: null,
       now: Date.parse("2026-10-23T12:30:00.000Z"),
     });
 
-    assert.equal(lag, 150);
+    assert.equal(lag, (Date.parse("2026-10-23T12:00:00.000Z") - Date.parse("2026-09-30T23:59:59.999Z")) / 60_000);
   });
 });

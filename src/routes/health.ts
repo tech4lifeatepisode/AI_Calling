@@ -23,6 +23,10 @@ export async function healthHandler(_req: Request, res: Response): Promise<void>
     syncVersion: "20261023-notion-data-source",
     time: new Date().toISOString(),
     episodeBackend,
+    mewsPricing: {
+      enabled: env.MEWS_PRICING_ENABLED,
+      configured: Boolean(env.MEWS_CLIENT_TOKEN && env.MEWS_ACCESS_TOKEN),
+    },
     tools: MCP_TOOLS,
   });
 }

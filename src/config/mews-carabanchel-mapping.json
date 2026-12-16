@@ -1,0 +1,44 @@
+{
+  "enterpriseId": "22de89b9-9304-4034-aec9-b4d500f850c9",
+  "enterpriseName": "Episode Carabanchel",
+  "serviceId": "51d3ae68-771f-410b-989a-b4e500ababa3",
+  "serviceName": "The Carabanchel Episode",
+  "timeUnitPeriod": "Month",
+  "monthTimeUnitStartUtcHour": 4,
+  "enterpriseTimeZone": "Europe/Madrid",
+  "rateNamePattern": "quarterly",
+  "slugs": {
+    "the-comfort": {
+      "resourceCategoryId": "f6367067-9a5d-4047-bd32-b4e500abd069",
+      "label": "The Comfort"
+    },
+    "the-standard": {
+      "resourceCategoryId": "b9572308-1df6-4243-ad35-b4e500abd069",
+      "label": "The Standar"
+    },
+    "the-standard-with-terrace": {
+      "resourceCategoryId": "9f129699-01e9-4b8e-a82d-b4e500abd069",
+      "label": "The Standar with Terrace"
+    },
+    "the-rooftop": {
+      "resourceCategoryId": "e74f23b8-1aad-4835-9670-b4e500abd069",
+      "label": "The Rooftop"
+    },
+    "the-two-bedroom-2-1": {
+      "resourceCategoryId": "e945d5d2-3716-412a-baae-b4e500abd069",
+      "label": "The Two Bedroom (Double Single)"
+    },
+    "the-two-bedroom-2-2": {
+      "resourceCategoryId": "c3151acc-7035-4bc9-9394-b4e500abd069",
+      "label": "The Two Bedrooms (Double Double)"
+    },
+    "the-two-bedroom-with-terrace": {
+      "resourceCategoryId": "7298cfa4-fa73-4171-8d03-b4e500abd069",
+      "label": "The Two Bedroom with Terrace"
+    },
+    "the-two-bedroom-rooftop": {
+      "resourceCategoryId": "6af083ed-9e97-433d-b809-b4e500abd069",
+      "label": "The Two Bedroom Rooftop"
+    }
+  }
+}

@@ -36,6 +36,25 @@ const envSchema = z.object({
   SYNC_INITIAL_DELAY_MS: z.coerce.number().default(60_000),
   EPISODE_BACKEND_URL: z.string().url().default("https://episode-booking.onrender.com"),
   EPISODE_BACKEND_TIMEOUT_MS: z.coerce.number().default(25_000),
+  MEWS_PRICING_ENABLED: z
+    .enum(["true", "false"])
+    .default("false")
+    .transform((v) => v === "true"),
+  MEWS_FALLBACK_LEGACY: z
+    .enum(["true", "false"])
+    .default("true")
+    .transform((v) => v === "true"),
+  MEWS_REQUIRE_EUR: z
+    .enum(["true", "false"])
+    .default("false")
+    .transform((v) => v === "true"),
+  MEWS_CONNECTOR_BASE_URL: z.string().url().default("https://api.mews.com/api/connector/v1"),
+  MEWS_CLIENT: z.string().default("Episode Website"),
+  MEWS_CLIENT_TOKEN: z.string().min(1).optional(),
+  MEWS_ACCESS_TOKEN: z.string().min(1).optional(),
+  MEWS_ENTERPRISE_ID: z.string().min(1).optional(),
+  MEWS_SERVICE_ID: z.string().min(1).optional(),
+  MEWS_LONG_STAY_SERVICE_ID: z.string().min(1).optional(),
   HUBSPOT_PRICING_DEAL_UPDATE_ENABLED: z
     .enum(["true", "false"])
     .default("true")

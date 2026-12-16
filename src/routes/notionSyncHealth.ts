@@ -30,15 +30,20 @@ export async function notionSyncHealthHandler(_req: Request, res: Response): Pro
       state?.updated_at ??
       null;
 
+    const cursorNeverSet = !state?.cursor;
     const body = {
-      ok,
+      ok: cursorNeverSet ? false : ok,
       cursor: state?.cursor ?? null,
+      cursorNeverSet,
       lastSuccessAt,
       lastRunAt: typeof state?.meta?.last_run_at === "string" ? state.meta.last_run_at : null,
       lagMinutes: Math.round(lagMinutes * 10) / 10,
       pendingErrors,
       latestSupabaseUpdatedAt: bounds.latestUpdatedAt,
       latestSupabaseCreatedAt: bounds.latestCreatedAt,
+      hint: cursorNeverSet
+        ? "No incremental sync cursor yet. POST /cron/sync-notion?full=true (or wait for cron) to backfill and set the cursor."
+        : undefined,
     };
 
     res.status(ok ? 200 : 503).json(body);

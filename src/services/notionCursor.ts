@@ -58,8 +58,12 @@ export function notionSyncLagMinutes(input: {
   }
 
   if (!input.cursor) {
-    const oldest = input.oldestUpdatedAt ?? input.latestUpdatedAt;
-    return Math.max(0, (now - time(oldest)) / 60_000);
+    const latest = time(input.latestUpdatedAt);
+    const baseline = time(NOTION_SYNC_INITIAL_CURSOR);
+    if (latest <= baseline) {
+      return Math.max(0, (now - latest) / 60_000);
+    }
+    return (latest - baseline) / 60_000;
   }
 
   const latest = time(input.latestUpdatedAt);

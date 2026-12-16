@@ -5,6 +5,8 @@ const SECRET_KEYS = [
   "HUBSPOT_ACCESS_TOKEN",
   "SUPABASE_SERVICE_ROLE_KEY",
   "RETELL_API_KEY",
+  "MEWS_ACCESS_TOKEN",
+  "MEWS_CLIENT_TOKEN",
   "Authorization",
   "authorization",
 ];
@@ -19,6 +21,8 @@ function scrubValue(key: string, value: unknown): unknown {
     process.env.HUBSPOT_ACCESS_TOKEN,
     process.env.SUPABASE_SERVICE_ROLE_KEY,
     process.env.RETELL_API_KEY,
+    process.env.MEWS_ACCESS_TOKEN,
+    process.env.MEWS_CLIENT_TOKEN,
   ]) {
     if (secret && value.includes(secret)) {
       return "[REDACTED]";

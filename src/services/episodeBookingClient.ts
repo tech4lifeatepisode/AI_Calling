@@ -1,5 +1,6 @@
 import { getEnv } from "./env.js";
 import { logger } from "./logger.js";
+import { getMewsAvailability, getMewsQuote } from "./mewsPropertyPricing.js";
 
 export interface EpisodeClientError {
   ok: false;
@@ -149,6 +150,35 @@ export async function getAvailability(
   input: AvailabilityInput
 ): Promise<EpisodeAvailabilityResult> {
   const env = getEnv();
+  if (env.MEWS_PRICING_ENABLED) {
+    const mews = await getMewsAvailability(input);
+    if (!mews.ok && env.MEWS_FALLBACK_LEGACY) {
+      logger.warn("Mews availability failed; availability is only read from Mews", {
+        error: mews.error,
+      });
+      return clientError(
+        "mews_availability_failed",
+        "Availability is only read from Mews and could not be checked right now."
+      );
+    }
+    if (!mews.ok) return clientError(mews.error, mews.message);
+    return {
+      ok: true,
+      available: mews.available,
+      days: mews.days,
+      stayType: mews.stayType,
+      dataSource: mews.dataSource,
+      reason: mews.reason,
+      raw: mews.raw,
+    };
+  }
+  return getEpisodeAvailability(input);
+}
+
+async function getEpisodeAvailability(
+  input: AvailabilityInput
+): Promise<EpisodeAvailabilityResult> {
+  const env = getEnv();
   const url = buildUrl("/api/housemonk/availability", {
     unitTypeSlug: input.unitTypeSlug,
     checkIn: input.checkIn,
@@ -181,6 +211,39 @@ export async function getAvailability(
 }
 
 export async function getQuote(input: QuoteInput): Promise<EpisodeQuoteResult> {
+  const env = getEnv();
+  if (env.MEWS_PRICING_ENABLED) {
+    const mews = await getMewsQuote(input);
+    if (!mews.ok && env.MEWS_FALLBACK_LEGACY) {
+      logger.warn("Mews quote failed; using Episode pricing fallback", { error: mews.error });
+      return getEpisodeQuote(input);
+    }
+    if (!mews.ok) return clientError(mews.error, mews.message);
+    const quote = mews.quote;
+    return {
+      ok: true,
+      baseMonthlyRate: quote.baseMonthlyRate,
+      precioMensualDisplay: quote.precioMensualDisplay,
+      prePromoMonthlyRent: quote.prePromoMonthlyRent,
+      securityDeposit: quote.securityDeposit,
+      additionalPersonFee: quote.additionalPersonFee,
+      totalDueNow: quote.totalDueNow,
+      totalDueOnDocs: quote.totalDueOnDocs,
+      totalRent: quote.totalRent,
+      totalPrice: quote.totalPrice,
+      days: quote.days,
+      stayKind: quote.stayKind,
+      people: quote.people,
+      dataSource: "mews",
+      appliedPromo: quote.appliedPromo,
+      promoError: quote.promoError,
+      raw: mews.raw,
+    };
+  }
+  return getEpisodeQuote(input);
+}
+
+async function getEpisodeQuote(input: QuoteInput): Promise<EpisodeQuoteResult> {
   const env = getEnv();
   const params: Record<string, string> = {
     unitTypeSlug: input.unitTypeSlug,

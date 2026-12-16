@@ -45,14 +45,14 @@ export const RETELL_MCP_TOOLS: RetellMcpToolDefinition[] = [
   {
     name: "check_room_availability",
     description:
-      "Checks if a room is selectable on the website and available via Housemonk.",
+      "Checks if a room is selectable on the website and available in Mews.",
     retellLink: "Episode booking flow during live calls.",
     writesToSupabase: "mcp_tool_calls",
   },
   {
     name: "get_room_pricing",
     description:
-      "Gets live Housemonk pricing after selectability and availability checks.",
+      "Gets a Carabanchel quote from the Mews monthly list rate after selectability and availability checks.",
     retellLink: "Can update pricing fields on the session row.",
     writesToSupabase: "mcp_tool_calls, retell_sessions (pricing fields)",
   },

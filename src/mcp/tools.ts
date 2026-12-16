@@ -585,7 +585,7 @@ export function createMcpServer(): McpServer {
     "check_room_availability",
     {
       description:
-        "Checks if a room is selectable on the website and available via Housemonk for the given dates.",
+        "Checks if a room is selectable on the website and available in Mews for the given dates.",
       inputSchema: checkRoomAvailabilityInputSchema.shape,
     },
     async (input) => {
@@ -637,7 +637,7 @@ export function createMcpServer(): McpServer {
     "get_room_pricing",
     {
       description:
-        "Gets live Housemonk pricing for a room after selectability and availability checks.",
+        "Gets a Carabanchel quote from the Mews monthly list rate, then applies stay length, proration, deposit, and promo rules locally.",
       inputSchema: getRoomPricingInputSchema.shape,
     },
     async (input) => {

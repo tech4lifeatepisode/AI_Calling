@@ -33,6 +33,26 @@ services:
         value: https://episode-booking.onrender.com
       - key: EPISODE_BACKEND_TIMEOUT_MS
         value: "25000"
+      - key: MEWS_PRICING_ENABLED
+        value: "true"
+      - key: MEWS_FALLBACK_LEGACY
+        value: "false"
+      - key: MEWS_REQUIRE_EUR
+        value: "true"
+      - key: MEWS_CONNECTOR_BASE_URL
+        value: https://api.mews.com/api/connector/v1
+      - key: MEWS_CLIENT
+        value: "Episode Website"
+      - key: MEWS_ENTERPRISE_ID
+        value: 22de89b9-9304-4034-aec9-b4d500f850c9
+      - key: MEWS_SERVICE_ID
+        value: 51d3ae68-771f-410b-989a-b4e500ababa3
+      - key: MEWS_LONG_STAY_SERVICE_ID
+        value: 51d3ae68-771f-410b-989a-b4e500ababa3
+      - key: MEWS_CLIENT_TOKEN
+        sync: false
+      - key: MEWS_ACCESS_TOKEN
+        sync: false
       - key: HUBSPOT_PRICING_DEAL_UPDATE_ENABLED
         value: "true"
       - key: HUBSPOT_DEAL_MONTHLY_RATE_PROPERTY
