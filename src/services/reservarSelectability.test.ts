@@ -104,17 +104,16 @@ describe("isRoomEnabledForSelectedStay", () => {
     assert.equal(result.selectable, false);
   });
 
-  it("never selects the-standard-with-terrace", () => {
+  it("selects the-standard-with-terrace for a 30-night stay", () => {
     const checkIn = futureCheckIn(10);
-    const checkOut = addDays(checkIn, 180);
+    const checkOut = addDays(checkIn, 30);
     const result = isRoomEnabledForSelectedStay(
       "the-standard-with-terrace",
-      180,
+      30,
       checkIn,
       checkOut
     );
-    assert.equal(result.selectable, false);
-    assert.match(result.reason ?? "", /not available for online booking/);
+    assert.equal(result.selectable, true);
   });
 });
 
@@ -125,6 +124,10 @@ describe("isTwoPeopleAllowedForRoom", () => {
 
   it("allows two guests for the-comfort", () => {
     assert.equal(isTwoPeopleAllowedForRoom("the-comfort"), true);
+  });
+
+  it("allows two guests for the-standard-with-terrace", () => {
+    assert.equal(isTwoPeopleAllowedForRoom("the-standard-with-terrace"), true);
   });
 });
 
@@ -145,24 +148,23 @@ describe("listSelectableRoomTypes", () => {
     assert.equal(comfort.selectable, true);
   });
 
-  it("does not offer the-standard-with-terrace", () => {
+  it("offers the-standard-with-terrace alongside the-comfort for a 120-night stay", () => {
     const checkIn = futureCheckIn(10);
-    const checkOut = addDays(checkIn, 180);
+    const checkOut = addDays(checkIn, 120);
     const rooms = listSelectableRoomTypes(checkIn, checkOut);
-    assert.equal(
-      rooms.some((r) => r.slug === "the-standard-with-terrace"),
-      false
-    );
     assert.deepEqual(
       rooms.map((r) => r.slug),
-      ["the-comfort", "the-standard", "the-two-bedroom-2-1"]
+      ["the-comfort", "the-standard-with-terrace", "the-standard", "the-two-bedroom-2-1"]
     );
+    const terrace = rooms.find((r) => r.slug === "the-standard-with-terrace");
+    assert.equal(terrace?.selectable, true);
   });
 });
 
 describe("checkRoomSelectability", () => {
-  it("rejects the-standard for Aug-Nov 2026 without calling Episode", () => {
-    const result = checkRoomSelectability("the-standard", "2026-08-01", "2026-11-01");
+  it("rejects the-standard for a 92-night stay without calling Episode", () => {
+    const checkIn = futureCheckIn(10);
+    const result = checkRoomSelectability("the-standard", checkIn, addDays(checkIn, 92));
     assert.equal(result.selectableOnWebsite, false);
     assert.equal(result.nights, 92);
   });

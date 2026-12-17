@@ -11,12 +11,12 @@ export const CHECKIN_BUFFER_DAYS = 4;
 
 export const SELECTABLE_ROOM_TYPES = [
   { slug: "the-comfort", displayName: "Studio Comfort" },
+  { slug: "the-standard-with-terrace", displayName: "Studio Standard w/ Terrace" },
   { slug: "the-standard", displayName: "Studio Standard" },
   { slug: "the-two-bedroom-2-1", displayName: "2 Bedroom (2+1)" },
 ] as const;
 
 export const NEVER_SELECTABLE_SLUGS = [
-  "the-standard-with-terrace",
   "the-rooftop",
   "the-two-bedroom-2-2",
   "the-two-bedroom-with-terrace",
