@@ -7,7 +7,7 @@ services:
     region: frankfurt
     # Free instances sleep, which would miss WhatsApp and call webhooks.
     plan: starter
-    branch: telnyx-platform
+    branch: main
     rootDir: Telynx platform
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
