@@ -1,0 +1,98 @@
+# Separate Blueprint. In Render choose New > Blueprint and set the Blueprint path to
+# "Telynx platform/render.yaml". The live AI_Calling service keeps using the root render.yaml.
+services:
+  - type: web
+    name: telynx-platform
+    runtime: node
+    region: frankfurt
+    # Free instances sleep, which would miss WhatsApp and call webhooks.
+    plan: starter
+    branch: telnyx-platform
+    rootDir: Telynx platform
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DRY_RUN
+        value: "true"
+      - key: ALLOWLIST_ENABLED
+        value: "true"
+      - key: ALLOWED_PHONES
+        sync: false
+      - key: ALLOWED_EMAILS
+        sync: false
+      - key: ALLOWED_DEAL_IDS
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: APP_SECRET
+        generateValue: true
+      - key: ADMIN_SECRET
+        generateValue: true
+      # Must match the value used by sync:assistants, so it is set by hand.
+      - key: TELNYX_MCP_SECRET
+        sync: false
+      - key: TELNYX_API_KEY
+        sync: false
+      - key: TELNYX_PUBLIC_KEY
+        sync: false
+      - key: TELNYX_CHAT_ASSISTANT_ID
+        sync: false
+      - key: TELNYX_VOICE_ASSISTANT_ID
+        sync: false
+      - key: TELNYX_WHATSAPP_NUMBER
+        sync: false
+      - key: TELNYX_CALL_CONTROL_APP_ID
+        sync: false
+      - key: TELNYX_FROM_NUMBER
+        sync: false
+      - key: LIVE_MCP_URL
+        value: https://ai-calling-j1hu.onrender.com/mcp
+      - key: LIVE_MCP_SECRET
+        sync: false
+      - key: BOOKING_API_BASE
+        value: https://episode-booking.onrender.com
+      - key: BOOKING_SITE_BASE
+        value: https://booking.episode.life
+      - key: BOOKING_INTERNAL_API_KEY
+        sync: false
+      - key: ALLOW_MONTHLY_PAYMENT_LINKS
+        value: "false"
+      - key: PROPOSAL_HUBSPOT_SYNC
+        value: "false"
+      - key: HUBSPOT_ACCESS_TOKEN
+        sync: false
+      - key: HUBSPOT_PIPELINE_LABEL
+        value: Hubs B2C - Carabanchel
+      - key: HUBSPOT_CREATE_CONTACTS
+        value: "false"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SECURE
+        value: "false"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: TEAM_NOTIFY_EMAIL
+        sync: false
+      - key: WHATSAPP_ENABLED
+        value: "false"
+      - key: VOICE_ENABLED
+        value: "true"
+      - key: WIDGET_ENABLED
+        value: "true"
+      - key: WIDGET_ALLOWED_ORIGINS
+        value: https://episode.life,https://www.episode.life,https://booking.episode.life
+      - key: HANDOFF_RESUME_HOURS
+        value: "24"

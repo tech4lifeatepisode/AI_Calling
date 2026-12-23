@@ -1,0 +1,38 @@
+{
+  "name": "telynx-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Test build: Cara on Telnyx for WhatsApp, web chat and calls. Runs separately from the live Retell service.",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test \"src/**/*.test.ts\"",
+    "scripts:list": "tsx scripts/listScripts.ts",
+    "sync:assistants": "tsx scripts/syncAssistants.ts",
+    "sync:knowledge": "tsx scripts/syncKnowledge.ts",
+    "setup:whatsapp": "tsx scripts/setupWhatsapp.ts",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@supabase/supabase-js": "^2.121.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.3.0",
+    "nodemailer": "^11.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.13.10",
+    "@types/nodemailer": "^8.0.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

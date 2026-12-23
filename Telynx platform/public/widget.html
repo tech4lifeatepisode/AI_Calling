@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+    <meta name="robots" content="noindex" />
+    <title>Cara</title>
+    <link rel="stylesheet" href="/assets/chat.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Cara</h1>
+        <p data-text="subtitle"></p>
+      </div>
+      <button id="close" type="button" class="icon" data-label="close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </header>
+    <main id="log" role="log" aria-live="polite" tabindex="0" data-label="log"></main>
+    <p id="status" role="status"></p>
+    <form id="composer">
+      <label for="text" class="hidden" data-text="inputLabel"></label>
+      <textarea id="text" rows="1" maxlength="2000" autocomplete="off"></textarea>
+      <button id="send" type="submit" class="icon" data-label="send">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+      </button>
+    </form>
+    <footer>
+      <span data-text="notice"></span>
+      <a href="https://episode.life/politica-de-privacidad-y-cookies/" target="_blank" rel="noopener" data-text="privacy"></a>
+    </footer>
+    <script src="/assets/chat.js" type="module"></script>
+  </body>
+</html>

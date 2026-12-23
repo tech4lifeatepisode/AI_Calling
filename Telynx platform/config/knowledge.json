@@ -1,0 +1,71 @@
+{
+  "sourceFolder": "../Knowledge Bank",
+  "upload": [
+    "knowledge/rooms.md",
+    "knowledge/building-and-services.md",
+    "knowledge/location.md",
+    "knowledge/booking-and-policies.md"
+  ],
+  "websites": [
+    "https://episode.life/madrid/",
+    "https://booking.episode.life/reservar"
+  ],
+  "sources": [
+    {
+      "file": "DOM_Error_removeChild_Episode_Knowledge_Base.pdf",
+      "sha256": "b2713d06f1d86297a1a1d3c3b585e333b796be7a88fb0b47757a0210fbcc1e0d"
+    },
+    {
+      "file": "FAQ_B2B_The_Carabanchel_Episode.pdf",
+      "sha256": "8c19b49e6382180240e88e0eec0b99fe42b4c7d290716ac6e9ce7b10f2ff1d35"
+    },
+    {
+      "file": "Green _ Black Wording List.docx.pdf",
+      "sha256": "ff3bde6b0fea9a398641e398b950215e34007c7322a685c05c99018409096a8e"
+    },
+    {
+      "file": "House_Rules_The_Carabanchel_Episode.pdf",
+      "sha256": "e0419f4addd13df605ebdd37226482751d005b5f6436bb1b3f256092b909d347"
+    },
+    {
+      "file": "Information_Deck_16_10_25_English_The_Carabanchel_Episode.pdf",
+      "sha256": "41298a6246b77ccabafe7cf9c4a6577dafca71e359f1136788617ed19f81e521"
+    },
+    {
+      "file": "Information_Deck_16_10_25_Spanish_The_Carabanchel_Episode.pdf",
+      "sha256": "777feae60c3f0318d59369c8134346a9c6bba5bc5121758fc7864f82162690b0"
+    },
+    {
+      "file": "Information_Deck_Students_English_The_Carabanchel_Episode.pdf",
+      "sha256": "b58881c231bc281b278d4f6016d7e93b293635257fb09538828ddb273a7a91a6"
+    },
+    {
+      "file": "Information_Deck_Students_The_Carabanchel_Episode.pdf",
+      "sha256": "4e3f9e86066a7f649f614ed6c97a3e7e458d40abbc88568bda6944f6591ef58c"
+    },
+    {
+      "file": "Listado_Equipamiento_Gym_The_Carabanchel_Episode.pdf",
+      "sha256": "56d07128dc375e337307be5d0e73b1113b10690fb1f8533530ed078c4654b2ae"
+    },
+    {
+      "file": "Listado_Precios_DoEat_The_Carabanchel_Episode.pdf",
+      "sha256": "69ce9d514c1e09a7e80592c3c00dd56b79127c161de93f2480910dfe0792e40f"
+    },
+    {
+      "file": "Modelo_Plantilla_Contrato_The_Carabanchel_Episode.pdf",
+      "sha256": "8a8bb4c19cb04d840deeba7d939309174d27d65e688e7a4aa9ac9509c13cd788"
+    },
+    {
+      "file": "The_Carabanchel_Episode_FAQs_AI_Assistant_Display_Names.pdf",
+      "sha256": "3c45841c468612cdb1b84ed94a677bafb004b721e20b20e14c6e03a77dc25efd"
+    },
+    {
+      "file": "Tipo_de_Unidades_The_Carabanchel_Episode_Display_Names.pdf",
+      "sha256": "ebfbc08c6302e6648d22d340710df03f5f43f681d640fb48072ea00544c86add"
+    },
+    {
+      "file": "Travel_Times_Distances_The_Carabanchel_Episode.pdf",
+      "sha256": "194de61770a338ea5b049850a96d2e04ed96ac310a5d69a219423090a2ce19aa"
+    }
+  ]
+}

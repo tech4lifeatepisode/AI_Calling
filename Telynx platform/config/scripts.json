@@ -1,0 +1,18 @@
+{
+  "scriptsFolder": "../Calling Cara Scripts",
+  "assistants": {
+    "chat": {
+      "name": "Cara chat (Telynx platform)",
+      "script": "Initial Cara - Carabanchel Tour Call/Inital Cara - Carabachnel Tour Call V18.txt",
+      "leaveOutSections": [3, 4, 5, 6, 8, 25, 26, 27, 28, 29, 30, 33, 35, 37, 38, 39, 40],
+      "overlays": ["prompts/style.md", "prompts/chat.md"]
+    },
+    "voice": {
+      "name": "Cara voice (Telynx platform)",
+      "script": "Initial Cara - Carabanchel Tour Call/Inital Cara - Carabachnel Tour Call V18.txt",
+      "leaveOutSections": [3, 4, 8, 25, 26, 27, 28, 29, 33, 37, 38, 39, 40],
+      "overlays": ["prompts/style.md", "prompts/voice.md"]
+    }
+  },
+  "notUsed": []
+}
